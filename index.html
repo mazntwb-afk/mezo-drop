@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mezo Drop | تحميل الفيديوهات من كل المنصات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030603;--panel:#0a110a;--line:#12391a;--neon:#39ff14;--neon2:#00ff88;--text:#e8ffe8;--mute:#7fa383;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#030603}}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7;overflow-x:hidden;
+background-image:radial-gradient(circle at 50% -10%,rgba(57,255,20,.18),transparent 55%),linear-gradient(rgba(57,255,20,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,20,.05) 1px,transparent 1px);background-size:auto,38px 38px,38px 38px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:6px 0 30px}
+.logo{font-weight:900;font-size:1.5rem;letter-spacing:2px;direction:ltr;color:var(--neon);text-shadow:0 0 6px var(--neon),0 0 20px var(--neon)}
+.logo span{color:#fff;text-shadow:0 0 10px #fff4}
+.badge{border:1px solid var(--neon);color:var(--neon);padding:3px 12px;border-radius:99px;font-size:.8rem;box-shadow:0 0 10px rgba(57,255,20,.4)}
+h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;line-height:1.25;text-align:center;margin:10px 0 12px}
+h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 8px var(--neon),0 0 28px var(--neon)}
+.sub{text-align:center;color:var(--mute);max-width:520px;margin:0 auto 30px}
+.box{background:var(--panel);border:1px solid var(--neon);border-radius:18px;padding:18px;box-shadow:0 0 18px rgba(57,255,20,.35),inset 0 0 22px rgba(57,255,20,.06)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 220px;min-width:0;background:#000;border:1px solid var(--line);color:var(--neon);padding:14px 16px;border-radius:12px;font:inherit;direction:ltr;outline:none;transition:.2s}
+input[type=text]:focus{border-color:var(--neon);box-shadow:0 0 12px rgba(57,255,20,.5)}
+input::placeholder{color:#3d6a42}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--neon);padding:13px 20px;font-weight:700;transition:.2s}
+.ghost{background:transparent;color:var(--neon)}
+.ghost:hover{background:rgba(57,255,20,.12)}
+.go{background:var(--neon);color:#000;box-shadow:0 0 16px var(--neon);flex:1 1 100%;font-size:1.1rem;font-weight:900}
+.go:hover{box-shadow:0 0 30px var(--neon);transform:translateY(-1px)}
+.opts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.opts select{background:#000;color:var(--neon);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+#status{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--mute);display:none;font-size:.95rem}
+#status.show{display:block}
+#status.ok{border-color:var(--neon);color:var(--neon)}
+#status.err{border-color:#ff3860;color:#ff8da1}
+.bar{height:4px;background:#000;border-radius:4px;overflow:hidden;margin-top:10px;display:none}
+.bar i{display:block;height:100%;width:40%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:run 1s linear infinite}
+@keyframes run{from{margin-right:-40%}to{margin-right:100%}}
+h2{text-align:center;font-size:1.4rem;margin:46px 0 16px;color:var(--neon);text-shadow:0 0 10px rgba(57,255,20,.6)}
+.plats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.plats span{border:1px solid var(--line);background:var(--panel);padding:8px 16px;border-radius:99px;transition:.2s;direction:ltr}
+.plats span:hover,.plats span.on{border-color:var(--neon);color:var(--neon);box-shadow:0 0 12px rgba(57,255,20,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.2s}
+.card:hover{border-color:var(--neon);box-shadow:0 0 16px rgba(57,255,20,.3)}
+.card b{display:block;color:var(--neon);font-size:1.5rem}
+.card p{color:var(--mute);font-size:.92rem}
+footer{text-align:center;color:var(--mute);font-size:.82rem;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="logo">MEZO<span> DROP</span></div><div class="badge">مجاني</div></nav>
+
+  <h1>نزّل أي فيديو <em>بضغطة واحدة</em></h1>
+  <p class="sub">الصق الرابط من أي منصة تواصل اجتماعي، اختار الجودة، وخلّي Mezo Drop يجهزهولك.</p>
+
+  <div class="box">
+    <div class="row">
+      <input type="text" id="url" placeholder="https://..." autocomplete="off" spellcheck="false">
+      <button class="ghost" id="paste">لصق</button>
+      <button class="go" id="go">⚡ تحميل</button>
+    </div>
+    <div class="opts">
+      <select id="fmt"><option value="mp4">فيديو MP4</option><option value="mp3">صوت MP3</option></select>
+      <select id="q"><option>أعلى جودة</option><option>1080p</option><option>720p</option><option>480p</option></select>
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <div id="status"></div>
+  </div>
+
+  <h2>المنصات المدعومة</h2>
+  <div class="plats" id="plats">
+    <span data-k="youtube">YouTube</span><span data-k="tiktok">TikTok</span><span data-k="instagram">Instagram</span><span data-k="facebook">Facebook</span><span data-k="twitter">X / Twitter</span><span data-k="snapchat">Snapchat</span><span data-k="pinterest">Pinterest</span><span data-k="reddit">Reddit</span><span data-k="twitch">Twitch</span><span data-k="vimeo">Vimeo</span>
+  </div>
+
+  <h2>إزاي تستخدمه؟</h2>
+  <div class="grid">
+    <div class="card"><b>01</b><p>انسخ رابط الفيديو من التطبيق أو المتصفح.</p></div>
+    <div class="card"><b>02</b><p>الصقه في الخانة واختار الصيغة والجودة.</p></div>
+    <div class="card"><b>03</b><p>اضغط تحميل وهيبدأ التنزيل على جهازك.</p></div>
+  </div>
+
+  <footer>© 2026 Mezo Drop — حمّل فقط المحتوى اللي تملكه أو عندك إذن بتحميله.</footer>
+</div>
+
+<script>
+// ضع هنا رابط السيرفر (Backend) اللي بيعالج التحميل، مثال: "https://your-server.com/api/download"
+const API_URL = "/api/download";
+
+const $ = id => document.getElementById(id);
+const urlEl = $("url"), st = $("status"), bar = $("bar");
+const map = {youtube:["youtube.com","youtu.be"],tiktok:["tiktok.com"],instagram:["instagram.com"],facebook:["facebook.com","fb.watch","fb.com"],twitter:["twitter.com","x.com"],snapchat:["snapchat.com"],pinterest:["pinterest.com","pin.it"],reddit:["reddit.com","redd.it"],twitch:["twitch.tv"],vimeo:["vimeo.com"]};
+
+function detect(u){
+  try{
+    const h = new URL(u).hostname.replace(/^www\./,"");
+    for(const k in map){ if(map[k].some(d => h===d || h.endsWith("."+d))) return k; }
+    return "other";
+  }catch(e){ return null; }
+}
+function show(msg, cls){ st.className = "show " + (cls||""); st.textContent = msg; }
+function mark(k){ document.querySelectorAll("#plats span").forEach(s => s.classList.toggle("on", s.dataset.k===k)); }
+
+urlEl.addEventListener("input", () => mark(detect(urlEl.value.trim())));
+
+$("paste").onclick = async () => {
+  try{ urlEl.value = await navigator.clipboard.readText(); mark(detect(urlEl.value.trim())); }
+  catch(e){ show("المتصفح منع اللصق التلقائي، الصق الرابط يدويًا.", "err"); }
+};
+
+$("go").onclick = async () => {
+  const u = urlEl.value.trim();
+  const k = detect(u);
+  if(!u || !k){ show("الرابط غير صالح، تأكد إنه يبدأ بـ https://", "err"); return; }
+  if(k==="other"){ show("المنصة دي مش في القائمة، هنحاول برضو لو السيرفر يدعمها.", ""); }
+  if(!API_URL){ show("الواجهة جاهزة ✅ لكن لازم تربطها بسيرفر التحميل (API_URL) عشان التنزيل الفعلي يشتغل.", "err"); return; }
+  bar.style.display = "block"; show("جاري التجهيز...", "");
+  try{
+    const r = await fetch(API_URL, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:u,format:$("fmt").value,quality:$("q").value})});
+    if(!r.ok) throw new Error();
+    const d = await r.json();
+    if(!d.download_url) throw new Error();
+    show("تم التجهيز! جاري بدء التنزيل ⚡", "ok");
+    window.location.href = d.download_url;
+  }catch(e){ show("حصلت مشكلة أثناء التحميل، جرّب رابط تاني.", "err"); }
+  bar.style.display = "none";
+};
+</script>
+</body>
+</html>
